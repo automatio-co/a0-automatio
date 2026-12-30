@@ -34,9 +34,13 @@ class Context:
         return None
 
 
+class Config:
+    profile = ""
+
+
 class Agent:
     context = Context()
-    config = None
+    config = Config()
     number = 0
 
     async def handle_intervention(self, *_):
