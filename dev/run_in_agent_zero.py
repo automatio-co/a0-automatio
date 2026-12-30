@@ -1,6 +1,7 @@
 """Runs both tools with Agent Zero's own Tool base class and plugin config, against a faked API."""
 
 import asyncio
+import os
 import sys
 
 sys.path.insert(0, "/a0")
@@ -49,6 +50,7 @@ class Agent:
 
 async def main():
     client.call = call
+    os.environ["AUTOMATIO_API_KEY"] = "test-key"
     print("found by Agent Zero:", plugins.find_plugin_dir("automatio_web"))
     for cls, args, expect in (
         (AutomatioSearch, {"query": "q"}, "Fake"),
