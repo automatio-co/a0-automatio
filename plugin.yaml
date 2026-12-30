@@ -1,0 +1,8 @@
+name: automatio_web
+title: Automatio Web
+description: Adds web search and page reading through the Automatio API, next to the built-in search. Needs an Automatio API key.
+version: 1.0.0
+settings_sections:
+  - agent
+per_project_config: true
+per_agent_config: false

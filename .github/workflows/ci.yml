@@ -1,0 +1,14 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  agent-zero:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run the tools inside the official Agent Zero image
+        run: |
+          docker run --rm -v "$PWD:/a0/usr/plugins/automatio_web" -w /a0 --entrypoint bash agent0ai/agent-zero:latest -c \
+            'if [ ! -f /a0/helpers/tool.py ]; then cp -rn /git/agent-zero/. /a0/; fi; PY=/opt/venv-a0/bin/python; [ -x $PY ] || PY=python; $PY /a0/usr/plugins/automatio_web/dev/run_in_agent_zero.py'
