@@ -27,8 +27,17 @@ async def call(tool, body, key, transport=None):
     return await real_call(tool, body, key, transport=httpx.MockTransport(handler))
 
 
+class Context:
+    id = "ci"
+
+    def get_data(self, *_):
+        return None
+
+
 class Agent:
-    context = None
+    context = Context()
+    config = None
+    number = 0
 
     async def handle_intervention(self, *_):
         return None
